@@ -1,0 +1,9 @@
+#Flip Square Submatrix Vertically -3pts
+class Solution:
+    def reverseSubmatrix(self, grid: List[List[int]], x: int, y: int, k: int) -> List[List[int]]:
+        
+        for i in range(k//2):
+            comp_i = (k-1-i)
+            for j in range(k):
+                (grid[x+i][y+j] , grid[x+comp_i][y+i]) =(grid[x+comp_i][y+j] , grid[x+i][y+j])
+        return grid
